@@ -1,0 +1,155 @@
+
+1 fila eliminado
+
+
+1 fila actualizadas.
+
+Confirmación terminada.
+
+Trigger TRG_TOTAL_CONSUMOS compilado
+
+Sin errores.
+
+Function FN_GET_AGENCIA compilado
+
+Sin errores.
+
+Function FN_CONSUMOS_USD compilado
+
+Sin errores.
+
+Package PK_COBRANZA compilado
+
+Sin errores.
+
+Package Body PK_COBRANZA compilado
+
+Sin errores.
+>>> FIGURA 1: ESTADO INICIAL <<<
+
+Table TOTAL_CONSUMOS truncado.
+
+
+395 filas insertadas.
+
+Confirmación terminada.
+
+ID_CONSUMO ID_RESERVA ID_HUESPED      MONTO
+---------- ---------- ---------- ----------
+     11305       1113     340009         83
+     11172       1198     340003        100
+     11116       1058     340006         89
+     11114       1198     340003        112
+     10728       1583     340004         52
+     10688        873     340008        117
+     10582       1058     340006         74
+     10565       1113     340009         59
+     10463        873     340008         94
+     10316       1851     340006         35
+     10313       1370     340006         53
+
+ID_CONSUMO ID_RESERVA ID_HUESPED      MONTO
+---------- ---------- ---------- ----------
+     10200       1849     340006         27
+     10148       1583     340004         43
+
+13 filas seleccionadas. 
+
+
+ID_HUESPED MONTO_CONSUMOS
+---------- --------------
+    340003            212
+    340004             95
+    340006            278
+    340008            211
+    340009            142
+
+>>> FIGURA 2: TRAS CAMBIOS CASO 1 <<<
+Procedimiento PL/SQL terminado correctamente.
+
+ID_CONSUMO ID_RESERVA ID_HUESPED      MONTO
+---------- ---------- ---------- ----------
+     11501       1587     340006        150
+     11305       1113     340009         83
+     11172       1198     340003        100
+     11116       1058     340006         89
+     11114       1198     340003        112
+     10728       1583     340004         52
+     10688        873     340008         95
+     10582       1058     340006         74
+     10565       1113     340009         59
+     10463        873     340008         94
+     10316       1851     340006         35
+
+ID_CONSUMO ID_RESERVA ID_HUESPED      MONTO
+---------- ---------- ---------- ----------
+     10313       1370     340006         53
+     10200       1849     340006         27
+     10148       1583     340004         43
+
+14 filas seleccionadas. 
+
+
+ID_HUESPED MONTO_CONSUMOS
+---------- --------------
+    340003            212
+    340004             95
+    340006            428
+    340008            189
+    340009            142
+
+Procedimiento PL/SQL terminado correctamente.
+>>> FIGURA 3: DETALLE FINAL <<<
+
+ID_HUESPED NOMBRE                         AGENCIA              ALOJAMIENTO CONSUMOS    TOURS        TOTAL
+---------- ------------------------------ -------------------- ----------- -------- -------- ------------
+    340019 ANENTO ARRA O CLAUDIO MARIO    VIAJES ALBERTI             3,231        0  104,310      125,436
+    340045 ARAGON THJOERNELUND EDITH      TRAVEL SENTRY              1,855  125,355   72,285      225,720
+    340644 CA ETE MU OZ ALEJANDRO A.      NO REGISTRA AGENCIA        3,458  247,965        0      261,626
+    340494 GONZALEZ VILLAGRA CATERINA PAT VIAJES ENIGMA                  0   87,840        0      118,448
+           RICIA                                                                                         
+
+    340542 MORALES URIBE CLAUDIO M.       VIAJES EL SOL                  0        0        0       35,000
+    340287 PE AILILLO ROCHA KARINA IVETTE VIAJES ENIGMA              1,616   53,985   72,285      160,187
+    340472 RIFFO CONTRERAS PILAR ANDREA   NO REGISTRA AGENCIA        2,142   72,285        0      105,813
+    340278 SAAVEDRA BELMAR DUHAMEL A.     VIAJES ALBERTI             1,395        0        0       32,028
+
+8 filas seleccionadas. 
+
+>>> DETALLE COMPLETO (10 columnas) <<<
+
+ID_HUESPED NOMBRE                         AGENCIA              ALOJAMIENTO CONSUMOS    TOURS SUBTOTAL_PAGO DESCUENTO_CONSUMOS DESCUENTOS_AGENCIA        TOTAL
+---------- ------------------------------ -------------------- ----------- -------- -------- ------------- ------------------ ------------------ ------------
+    340019 ANENTO ARRA O CLAUDIO MARIO    VIAJES ALBERTI             3,231        0  104,310       142,541                  0             17,105      125,436
+    340045 ARAGON THJOERNELUND EDITH      TRAVEL SENTRY              1,855  125,355   72,285       234,495              8,775                  0      225,720
+    340644 CA ETE MU OZ ALEJANDRO A.      NO REGISTRA AGENCIA        3,458  247,965        0       286,423             24,797                  0      261,626
+    340494 GONZALEZ VILLAGRA CATERINA PAT VIAJES ENIGMA                  0   87,840        0       122,840              4,392                  0      118,448
+           RICIA                                                                                                                                             
+
+    340542 MORALES URIBE CLAUDIO M.       VIAJES EL SOL                  0        0        0        35,000                  0                  0       35,000
+    340287 PE AILILLO ROCHA KARINA IVETTE VIAJES ENIGMA              1,616   53,985   72,285       162,886              2,699                  0      160,187
+    340472 RIFFO CONTRERAS PILAR ANDREA   NO REGISTRA AGENCIA        2,142   72,285        0       109,427              3,614                  0      105,813
+    340278 SAAVEDRA BELMAR DUHAMEL A.     VIAJES ALBERTI             1,395        0        0        36,395                  0              4,367       32,028
+
+8 filas seleccionadas. 
+
+>>> FIGURA 4: REGISTRO DE ERRORES <<<
+
+ID_ERROR NOMSUBPROGRAMA  MSG_ERROR                                                        
+-------- --------------- -----------------------------------------------------------------
+     136 FN_CONSUMOS_USD Error en la función FN_CONSUMOS: No se encontraron consumos para 
+                         el ID: 340019 | ORA-01403: No se ha encontrado ningún dato       
+
+     137 FN_GET_AGENCIA  Error en la función FN_AGENCIA: Huésped no registra agencia ID: 3
+                         40644 | ORA-01403: No se ha encontrado ningún dato               
+
+     138 FN_CONSUMOS_USD Error en la función FN_CONSUMOS: No se encontraron consumos para 
+                         el ID: 340542 | ORA-01403: No se ha encontrado ningún dato       
+
+     139 FN_GET_AGENCIA  Error en la función FN_AGENCIA: Huésped no registra agencia ID: 3
+                         40472 | ORA-01403: No se ha encontrado ningún dato               
+
+     140 FN_CONSUMOS_USD Error en la función FN_CONSUMOS: No se encontraron consumos para 
+                         el ID: 340278 | ORA-01403: No se ha encontrado ningún dato       
+
+
